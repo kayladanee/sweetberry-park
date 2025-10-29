@@ -1,0 +1,306 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sweetberry Park 🍓</title>
+<!-- (shortened for space; this is the full file you pasted me already) -->
+</head>
+<body>Loading… if you see this, paste the full file from chat.</body>
+</html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sweetberry Park 🍓</title>
+<style>
+  :root{
+    --bg:#fff6fb; --card:#ffffff; --ink:#2d2a32; --muted:#7a7283; --accent:#ff5fa2; --accent2:#65c3ff; --good:#59d68c; --warn:#ffd166; --bad:#ff6b6b;
+  }
+  *{box-sizing:border-box}
+  body{ margin:0; background:linear-gradient(180deg, #fff6fb, #f7fbff);
+    font-family: "Trebuchet MS", ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+    color:var(--ink); }
+  .wrap{ max-width:1024px; margin:24px auto; padding:16px }
+  .card{ background:var(--card); border:2px solid #f1e9f5; border-radius:18px; padding:16px; box-shadow:0 10px 30px rgba(0,0,0,.06) }
+  h1{ margin:0 0 6px; font-size: clamp(24px, 5vw, 40px)}
+  .sub{ margin:2px 0 10px; color:var(--muted) }
+  .row{ display:flex; flex-wrap:wrap; gap:10px; align-items:center }
+  .pill{ display:inline-flex; gap:8px; align-items:center; padding:8px 12px; border-radius:999px; border:2px dashed #f3e6ff; background:#fff;
+         color:#7e6d8a; font-size:14px }
+  .btn{ font:inherit; padding:12px 16px; border-radius:14px; border:2px solid #ffd8ef; background:#fff; cursor:pointer;
+        transition: transform .06s ease, background .2s ease, box-shadow .2s ease }
+  .btn:hover{ transform:translateY(-1px); background:#fff9fd; box-shadow:0 6px 14px rgba(0,0,0,.06) }
+  .btn.primary{ border-color:#ffc5e6; background:linear-gradient(180deg, #ffeaf6, #fff); }
+  .btn.blue{ border-color:#cfeaff; background:linear-gradient(180deg, #eaf6ff, #fff); }
+  .btn.green{ border-color:#d4f7e6; background:linear-gradient(180deg, #eafff4, #fff); }
+  .btn.warn{ border-color:#ffe9b3; background:linear-gradient(180deg, #fff5d8, #fff); }
+  .grid{ display:grid; gap:12px; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); margin-top:12px }
+  .section{ border:2px solid #f1e9f5; border-radius:16px; padding:12px; background:#fff }
+  .title{ font-weight:800; font-size:18px }
+  .meter{ height:12px; background:#f2f2f7; border-radius:999px; overflow:hidden; border:1px solid #e9e6ef }
+  .bar{ height:100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); width:0% }
+  .kawaii{ font-size:40px }
+  .muted{ color:var(--muted); font-size:13px }
+  .big{ font-size:20px; font-weight:700 }
+  .log{ max-height:220px; overflow:auto; padding-right:6px; border-left:3px dotted #f1e9f5 }
+  .log p{ margin:6px 10px; color:#5b5564 }
+  .center{ text-align:center }
+  .hidden{ display:none }
+  .foot{ margin-top:12px; color:#9a8fa8; font-size:12px }
+  .consent{ background:#fffef2; border:2px dashed #ffe8a3 }
+  .sticker{ position:absolute; transform: rotate(-6deg); right:12px; top:-6px; font-size:26px }
+  #endingBox{ border:2px solid #f1e9f5; background:#fff }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <div style="position:relative">
+      <span class="sticker">🌈✨</span>
+      <h1>Sweetberry Park</h1>
+    </div>
+    <div class="sub">It looks like a cute park game. It is also quietly learning your playstyle (only on your device). Be brave, little berry. 🍓</div>
+
+    <div class="row">
+      <span class="pill">Consent to local data? <label><input id="consentBox" type="checkbox"> I agree</label></span>
+      <button class="btn blue" id="viewData">View My Data</button>
+      <button class="btn warn" id="resetData">Erase</button>
+      <span class="pill">Session: <strong id="sessId">—</strong></span>
+    </div>
+
+    <div class="grid">
+      <div class="section">
+        <div class="title">1) Candy Sorting</div>
+        <p class="muted">Sort candies by COLOR or by SHAPE. Only one is “right.” No timer.</p>
+        <div class="row">
+          <button class="btn primary" id="byColor">Sort by Color</button>
+          <button class="btn green" id="byShape">Sort by Shape</button>
+          <button class="btn" id="peekRule">Peek at the Rule</button>
+        </div>
+      </div>
+      <div class="section">
+        <div class="title">2) Friend or Fox?</div>
+        <p class="muted">A cute animal asks to hold your basket. Choose: trust, verify, or refuse.</p>
+        <div class="row">
+          <button class="btn primary" id="trust">Trust</button>
+          <button class="btn blue" id="verify">Verify</button>
+          <button class="btn" id="refuse">Refuse</button>
+        </div>
+      </div>
+      <div class="section">
+        <div class="title">3) Pattern Playground</div>
+        <p class="muted">Pick the next symbol in the playground pattern.</p>
+        <div class="row" id="patternBtns"></div>
+      </div>
+      <div class="section">
+        <div class="title">4) Whisper Bench</div>
+        <p class="muted">A bench asks a soft question. You can answer or skip. It remembers.</p>
+        <div class="row">
+          <button class="btn primary" id="answerBench">Answer</button>
+          <button class="btn" id="skipBench">Skip</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top:12px">
+      <div class="section">
+        <div class="title">Your Vibes</div>
+        <div>Rule-Following <div class="meter"><div id="mRule" class="bar"></div></div></div>
+        <div>Risk Appetite <div class="meter"><div id="mRisk" class="bar"></div></div></div>
+        <div>Decisiveness <div class="meter"><div id="mDec" class="bar"></div></div></div>
+        <div>Pattern-Seeking <div class="meter"><div id="mPat" class="bar"></div></div></div>
+        <div style="margin-top:6px" class="muted">These numbers are private to your browser.</div>
+      </div>
+      <div class="section center">
+        <div class="title">Mirror Gate</div>
+        <div class="kawaii">🪞🩷</div>
+        <p class="muted">When you feel ready, press Enter Park Gate. It will greet you using what it learned.</p>
+        <button class="btn primary big" id="enterGate">Enter Park Gate</button>
+      </div>
+      <div class="section" id="endingBox">
+        <div class="title">Ending</div>
+        <div id="endingText" class="muted">Make choices above to unlock an ending.</div>
+      </div>
+      <div class="section">
+        <div class="title">Night Log</div>
+        <div id="log" class="log"></div>
+        <div class="row" style="margin-top:8px">
+          <button class="btn" id="copyLog">Copy</button>
+          <button class="btn" id="clearLog">Clear</button>
+        </div>
+        <div class="foot">Sweetberry Park doesn’t send or share data. Everything stays in localStorage.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const logEl = $('log');
+  function log(t){ const p=document.createElement('p'); p.innerHTML=t; logEl.appendChild(p); logEl.scrollTop = logEl.scrollHeight; }
+
+  // Session + storage
+  const storeKey = 'sweetberry_park_profile_v1';
+  const sessionId = Math.random().toString(36).slice(2,8);
+  $('sessId').textContent = sessionId;
+  function loadProfile(){
+    try{ const raw = localStorage.getItem(storeKey); if(raw){ return JSON.parse(raw); } }catch(e){}
+    return { consent:false, totalRuns:0, traits:{ rule:50, risk:50, dec:50, pattern:50 }, notes:[] };
+  }
+  function saveProfile(p){ try{ localStorage.setItem(storeKey, JSON.stringify(p)); }catch(e){} }
+
+  const P = loadProfile();
+  $('consentBox').checked = P.consent;
+
+  // UI meters
+  function setBar(el, val){ el.style.width = Math.max(0, Math.min(100, Math.round(val))) + '%'; }
+  function refreshMeters(){
+    setBar($('mRule'), P.traits.rule);
+    setBar($('mRisk'), P.traits.risk);
+    setBar($('mDec'),  P.traits.dec);
+    setBar($('mPat'),  P.traits.pattern);
+  }
+  refreshMeters();
+
+  // Consent + data
+  $('consentBox').addEventListener('change', ()=>{ P.consent = $('consentBox').checked; saveProfile(P); log('• Consent set to ' + P.consent); });
+  $('viewData').addEventListener('click', ()=>{
+    const data = JSON.stringify(P, null, 2);
+    const pre = document.createElement('pre'); pre.textContent = data;
+    const win = window.open('', '_blank'); win.document.write('<pre>'+pre.textContent+'</pre>');
+  });
+  $('resetData').addEventListener('click', ()=>{
+    localStorage.removeItem(storeKey); location.reload();
+  });
+
+  // Helpers to adjust traits
+  function nudge(key, delta, reason){
+    P.traits[key] = Math.max(0, Math.min(100, P.traits[key] + delta));
+    if(P.consent) saveProfile(P);
+    refreshMeters();
+    if(reason) log(`<em>${key.toUpperCase()} ${delta>0?'+':''}${delta}</em> — ${reason}`);
+  }
+  const decisions = new Set();
+  function decide(action){
+    if(!decisions.has(action)){ nudge('dec', +3, 'Quick choice'); decisions.add(action); }
+  }
+
+  // 1) Candy Sorting
+  $('byColor').addEventListener('click', ()=>{
+    decide('sort'); nudge('rule', +4, 'Followed common rule (color)');
+    nudge('risk', -2); log('You lined the pinks with pinks. The park hums like a refrigerator.');
+  });
+  $('byShape').addEventListener('click', ()=>{
+    decide('sort'); nudge('rule', -2, 'Ignored obvious rule'); nudge('risk', +4);
+    log('Circles with circles. The butterfly clerk scribbles a tiny star beside your name.');
+  });
+  $('peekRule').addEventListener('click', ()=>{
+    decide('sort'); nudge('rule', +2, 'Sought external rulebook'); nudge('dec', -2, 'Deferring to instructions');
+    log('You peek a laminated card: “Either is fine.” The card winks and flips blank.');
+  });
+
+  // 2) Friend or Fox
+  $('trust').addEventListener('click', ()=>{
+    decide('fox'); nudge('risk', +6, 'Trusted quickly'); nudge('rule', -1);
+    log('The animal smiles too many teeth and says thank you politely.');
+  });
+  $('verify').addEventListener('click', ()=>{
+    decide('fox'); nudge('rule', +4, 'Asked for proof'); nudge('risk', -1);
+    log('You check the park badge. It says: “Temporary Friend.”');
+  });
+  $('refuse').addEventListener('click', ()=>{
+    decide('fox'); nudge('risk', -4, 'Kept your basket'); nudge('rule', +1);
+    log('The animal nods like it expected you to say no.');
+  });
+
+  // 3) Pattern Playground
+  const patternOptions = ['★', '♥', '★', '♥', '?'];
+  const answers = ['★', '♥'];
+  const btnWrap = $('patternBtns');
+  function buildPattern(){
+    btnWrap.innerHTML = '';
+    const prompt = document.createElement('div');
+    prompt.className = 'pill';
+    prompt.textContent = 'Pattern: ' + patternOptions.join(' ');
+    btnWrap.appendChild(prompt);
+    answers.forEach(sym => {
+      const b = document.createElement('button');
+      b.className = 'btn';
+      b.textContent = sym;
+      b.addEventListener('click', ()=>{
+        decide('pattern');
+        if(sym==='★'){ nudge('pattern', +5, 'Saw the alternation'); log('A tiny swing creaks once.'); }
+        else { nudge('pattern', +2, 'Chose the other symmetry'); log('A tiny swing creaks twice.'); }
+      });
+      btnWrap.appendChild(b);
+    });
+    const chaos = document.createElement('button');
+    chaos.className = 'btn warn';
+    chaos.textContent = '🍭 Random';
+    chaos.addEventListener('click', ()=>{ decide('pattern'); nudge('risk', +4, 'Chose chaos'); nudge('pattern', -1); log('The seesaw tilts toward the clouds.'); });
+    btnWrap.appendChild(chaos);
+  }
+  buildPattern();
+
+  // 4) Whisper Bench
+  $('answerBench').addEventListener('click', ()=>{
+    decide('bench');
+    const q = 'Which matters more today: being brave or being safe?';
+    const a = prompt(q, 'brave / safe');
+    if(a!==null){
+      const t = a.toLowerCase().trim();
+      if(t.includes('brave')){ nudge('risk', +4, 'Named bravery'); log('Bench: “Noted.”'); }
+      else if(t.includes('safe')){ nudge('risk', -3, 'Chose safety'); log('Bench: “We like careful berries.”'); }
+      else { nudge('pattern', +1, 'Gave a third option'); log('Bench writes down your word and hides it.'); }
+      if(P.consent){ P.notes.push({q,a,ts:Date.now()}); saveProfile(P); }
+    } else {
+      log('You opened your mouth, then didn’t. The park listens anyway.');
+    }
+  });
+  $('skipBench').addEventListener('click', ()=>{
+    decide('bench'); nudge('dec', -2, 'Chose to avoid the question'); log('The bench yawns like old wood.');
+  });
+
+  // Persona + Ending
+  function computePersona(){
+    const T = P.traits;
+    return {
+      anchor: T.rule + T.pattern >= 120,
+      rover:  T.risk + T.dec >= 120,
+      watcher: T.pattern >= 65 && T.risk <= 45
+    };
+  }
+  function ending(){
+    const T = P.traits;
+    const persona = computePersona();
+    let text = '', type='';
+    if(persona.rover && T.risk >= T.rule){
+      type='WILD'; text = `You wander past the cotton-candy fence and the map redraws behind you. The park decides you are a path-maker, so it follows.<br><br>
+      The animals wave before you meet them. The fox asks to hold your basket and you let it, but this time it only carries the weight you give it.`;
+    } else if(persona.anchor){
+      type='GOOD'; text = `You read the signposts that write themselves when you look. The mirror gate reflects you on the first try. You keep your name and your basket and leave a chalk mark for the next kid who needs it.`;
+    } else {
+      type='BAD-ISH'; text = `You make it to the exit, but the carousel remembers your footstep pattern and hums it after you. The park is inside your head now, but it’s small and you are big.`;
+    }
+    const greet = `Hello, ${P.consent ? 'Remembered Player' : 'New Friend'}!`;
+    const traits = `rule ${Math.round(T.rule)}, risk ${Math.round(T.risk)}, dec ${Math.round(T.dec)}, pattern ${Math.round(T.pattern)}`;
+    document.getElementById('endingText').innerHTML = `<div class="big">[${type}]</div>${greet}<br>${text}<br><br><span class="muted">observations: ${traits}</span>`;
+  }
+  document.getElementById('enterGate').addEventListener('click', ()=>{
+    P.totalRuns += 1; if(P.consent) saveProfile(P);
+    ending();
+    log('• Entered Mirror Gate — persona evaluated.');
+  });
+
+  // Log controls
+  document.getElementById('copyLog').addEventListener('click', ()=>{
+    const txt = [...logEl.querySelectorAll('p')].map(p=>p.textContent).join('\n');
+    navigator.clipboard.writeText(txt).then(()=>alert('Copied night log.'));
+  });
+  document.getElementById('clearLog').addEventListener('click', ()=>{ logEl.innerHTML=''; });
+})();</script>
+</body>
+</html>
